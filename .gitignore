@@ -1,2 +1,7 @@
 # Generated Overleaf upload packages
 *.zip
+
+# Binary screenshots are uploaded directly to Overleaf, not tracked in PRs
+figures/*.png
+figures/*.jpg
+figures/*.jpeg

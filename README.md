@@ -41,6 +41,18 @@ The report discusses Nielsen heuristics, Fitts' Law, Hick's Law, and Gestalt pri
 
 - `main.tex` — CHI/ACM-style LaTeX report. Overleaf usually recognizes `main.tex` as the main document automatically.
 - `package_overleaf.sh` — optional helper script that generates `myprintcenter-report-overleaf.zip` for Overleaf upload. The generated zip is intentionally ignored by git because some PR tools do not support binary files.
+- `figures/README.md` — explains the exact screenshot file names used by the three report figures.
+
+
+## Figures to upload in Overleaf
+
+The report now contains three figure slots with the required captions:
+
+1. Figure 1: `figures/original-interface.png` — original MyPrintCenter interface.
+2. Figure 2: `figures/redesigned-interface.png` — redesigned MyPrintCenter home screen.
+3. Figure 3: `figures/printer-selection.png` — added printer-selection screen.
+
+Because the PR tool may reject binary files, the PNG screenshots are not committed. In Overleaf, create a `figures` folder and upload the three screenshots using the exact names above. If you put those screenshots into the local `figures/` folder before running `./package_overleaf.sh`, the script will include them in the generated Overleaf zip. If an image is missing, `main.tex` will show a placeholder box instead of failing to compile.
 
 ## Figma Prototype
 

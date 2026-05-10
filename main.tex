@@ -10,8 +10,24 @@
 
 \usepackage{booktabs}
 \usepackage{enumitem}
+\usepackage{graphicx}
 \usepackage{url}
 \usepackage{xcolor}
+
+
+\newcommand{\reportfigure}[3]{%
+\begin{figure}[t]
+  \centering
+  \IfFileExists{#1}{%
+    \includegraphics[width=\linewidth]{#1}%
+  }{%
+    \fbox{\begin{minipage}[c][1.25in][c]{0.92\linewidth}
+      \centering\small Image placeholder: upload \texttt{#1} to show this figure.
+    \end{minipage}}%
+  }
+  \caption{#2}
+  \label{#3}
+\end{figure}}
 
 \AtBeginDocument{%
   \providecommand\BibTeX{{%
@@ -43,6 +59,10 @@ I chose to redesign the Stony Brook MyPrintCenter website because it is a practi
 
 The goal of this project is to redesign MyPrintCenter so that the printing process becomes clearer, more efficient, and less error-prone. The Figma prototype for this redesign is available at: \url{https://www.figma.com/design/NZWx2VcDnohtCCwchQec1v/MyPrintCenter-Redesign?node-id=0-1&t=Yk6eTvbTtNIOSWh8-1}. The report follows the CHI-style research paper structure requested for the course project and includes design motivation, design rationale for each screen, heuristic evaluation, discussion and future work, and conclusion.
 
+
+\reportfigure{figures/original-interface.png}{Original MyPrintCenter interface with dense table layout and weak visual hierarchy.}{fig:original-interface}
+
+
 \section{Design Motivation}
 The redesign is motivated by three main usability problems observed in the original MyPrintCenter page.
 
@@ -65,6 +85,10 @@ Each uploaded document is presented as a clearer document card rather than only 
 
 The screen also makes the primary Print button larger and more visually prominent. This design choice follows Fitts' Law: larger targets are easier and faster to acquire, especially when users are trying to complete a task quickly. The Print button is placed near the settings and cost summary so users can review the consequences of their choices before submitting the job.
 
+
+\reportfigure{figures/redesigned-interface.png}{Redesigned MyPrintCenter interface with clearer hierarchy and grouped workflow.}{fig:redesigned-interface}
+
+
 \subsection{Upload and Document Management Screen}
 The upload area is designed to make document status easy to understand. After uploading a file, the redesigned interface shows the file name, type, page count, and estimated cost in a structured format. Preview and delete actions are placed close to the document they affect, which improves the mapping between controls and outcomes.
 
@@ -86,6 +110,10 @@ The Preview screen should allow users to return to the settings page without los
 A key addition in the redesign is printer selection before final printing. The Printer Selection screen shows available printers, locations, status, and estimated waiting time. For example, a student could compare a nearby busy printer with a farther printer that has no queue.
 
 This screen directly addresses the problem that students cannot see printer availability before going to a physical device. By making printer status visible in the interface, the system helps users make better decisions and reduces unnecessary waiting. Status should be communicated through both text and color so that users do not need to rely on color alone.
+
+
+\reportfigure{figures/printer-selection.png}{Added printer-selection workflow with availability and estimated waiting time.}{fig:printer-selection}
+
 
 \subsection{Confirmation and Activity Screen}
 Before submission, the Confirmation screen summarizes the selected document, print settings, selected printer, estimated wait time, and total cost. This final checkpoint helps prevent mistakes before the print job is sent. It also gives users confidence that the system understood their choices.
