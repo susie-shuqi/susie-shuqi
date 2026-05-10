@@ -1,0 +1,153 @@
+\documentclass[sigconf]{acmart}
+
+% Course-report version of the CHI/ACM template.
+% The official CHI template is based on ACM's acmart format. For this class
+% report, ACM publication/copyright metadata is disabled or simplified.
+\setcopyright{none}
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\pagestyle{plain}
+
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{url}
+\usepackage{xcolor}
+
+\AtBeginDocument{%
+  \providecommand\BibTeX{{%
+    Bib\TeX}}}
+
+\title{Redesigning Stony Brook MyPrintCenter for a Clearer, Faster, and Less Error-Prone Printing Workflow}
+
+\author{Shuqi}
+\affiliation{%
+  \institution{Stony Brook University}
+  \city{Stony Brook}
+  \state{NY}
+  \country{USA}}
+\email{}
+
+\begin{abstract}
+MyPrintCenter is a campus printing service that students use to upload documents, review printing options, and submit print jobs. Because students often print before class or near deadlines, the interface should make the workflow fast, clear, and difficult to misuse. The current Stony Brook MyPrintCenter interface provides the necessary functions, but its visual hierarchy is weak, important actions such as previewing and printing are not visually emphasized, and printer selection is not available before students go to a physical printer. This project redesigns MyPrintCenter to better support time-sensitive student printing tasks. The redesign introduces a clearer two-column layout, stronger emphasis on document cost and selected files, more visible preview and print actions, printer availability and estimated waiting-time information, and a final confirmation step. I evaluate the redesign through a heuristic evaluation based on Nielsen's usability heuristics and discuss how the design applies Fitts' Law, Hick's Law, and Gestalt principles. The evaluation suggests that the redesign improves visibility of system status, user control and freedom, error prevention, and recognition of available actions.
+\end{abstract}
+
+\keywords{Human-computer interaction, CHI report, heuristic evaluation, campus printing, interface redesign, MyPrintCenter}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+Printing is a common but often time-sensitive task for university students. Students may need to print lecture slides before class, submit a physical copy of an assignment, or prepare materials shortly before a deadline. In these situations, a printing interface should help users quickly understand what has been uploaded, how much the job will cost, which settings are currently selected, and where the job can be printed.
+
+I chose to redesign the Stony Brook MyPrintCenter website because it is a practical campus service that many students use. The original interface contains useful information, including uploaded files, page counts, print preview, cost, payment method, and print options. However, these elements are presented in a dense layout where many items have similar visual weight. Important information such as cost is not strongly emphasized. Important actions such as Preview and Print do not stand out enough. In addition, students cannot select a printer or check printer availability before going to a physical printer, which can lead to unnecessary walking, waiting, or confusion.
+
+The goal of this project is to redesign MyPrintCenter so that the printing process becomes clearer, more efficient, and less error-prone. The Figma prototype for this redesign is available at: \url{https://www.figma.com/design/NZWx2VcDnohtCCwchQec1v/MyPrintCenter-Redesign?node-id=0-1&t=Yk6eTvbTtNIOSWh8-1}. The report follows the CHI-style research paper structure requested for the course project and includes design motivation, design rationale for each screen, heuristic evaluation, discussion and future work, and conclusion.
+
+\section{Design Motivation}
+The redesign is motivated by three main usability problems observed in the original MyPrintCenter page.
+
+\subsection{Problem 1: Poor Visual Hierarchy}
+The original page uses a table-heavy layout where many pieces of information look equally important. File name, file type, page count, submitted date, and cost are all placed in neighboring columns. Although this layout is functional, it does not clearly guide the student's attention. Cost is especially important because it affects the student's print quota, but in the original interface it appears as another table value rather than a key decision point.
+
+\subsection{Problem 2: Weak Affordance and Action Emphasis}
+The original interface includes actions such as Refresh, Upload, Delete, and Preview, but the most important actions are not visually prioritized. Preview is represented with a small icon in a table column, which can be overlooked. Print-related controls are located in the lower part of the page and appear visually weak compared with the rest of the interface. This makes it harder for users to immediately recognize what actions are available and what the next step should be.
+
+\subsection{Problem 3: No Printer Selection Before Printing}
+In the current workflow, students must go to a physical printer to complete the process, but the interface does not tell them which printers are available, which printers are busy, or how long the wait might be. This is a mismatch between the digital interface and the real campus printing context. A student may send a job and then discover that the nearest printer has a long line or is unavailable. This creates inefficiency and frustration.
+
+\section{Design Rationale}
+This section explains the redesign rationale for each major page or screen in the proposed MyPrintCenter workflow.
+
+\subsection{Home / Job List Screen}
+The redesigned Home or Job List screen uses a two-column layout. The left side focuses on uploaded documents, while the right side focuses on print settings, cost, and the primary print action. This structure separates document management from print configuration, reducing the visual complexity of the page.
+
+Each uploaded document is presented as a clearer document card rather than only as a dense table row. The file name, page count, and cost are given stronger visual hierarchy. This helps students quickly confirm that they selected the correct file. Cost is highlighted because students need to know how much money or quota will be used before printing.
+
+The screen also makes the primary Print button larger and more visually prominent. This design choice follows Fitts' Law: larger targets are easier and faster to acquire, especially when users are trying to complete a task quickly. The Print button is placed near the settings and cost summary so users can review the consequences of their choices before submitting the job.
+
+\subsection{Upload and Document Management Screen}
+The upload area is designed to make document status easy to understand. After uploading a file, the redesigned interface shows the file name, type, page count, and estimated cost in a structured format. Preview and delete actions are placed close to the document they affect, which improves the mapping between controls and outcomes.
+
+The rationale for this screen is error prevention. Students may accidentally upload the wrong document or choose an outdated version of a PDF. A visible Preview action helps users inspect the document before printing. Delete or remove actions remain available, but they are visually secondary so that users do not confuse them with the primary print action.
+
+\subsection{Print Settings Screen}
+The Print Settings screen organizes options such as color, sides, pages per side, number of copies, and page range into a readable settings panel. In the original interface, these options appear in a low-contrast lower panel, making them feel less central to the task. In the redesign, settings are grouped and labeled clearly so that users can scan them quickly.
+
+This screen applies Hick's Law by reducing perceived decision complexity. The redesign does not remove important choices; instead, it organizes them into logical groups and presents the most common settings first. This helps students make decisions faster without losing control over advanced options.
+
+The settings screen also includes a live cost summary. If the user changes the number of copies, color option, or page range, the cost summary should update. This improves visibility of system status and helps users understand the result of their choices before printing.
+
+\subsection{Preview Screen}
+The Preview screen supports students who need to verify that the selected document is correct. Preview is important in a printing workflow because printing mistakes can waste quota, paper, and time. The redesigned workflow treats Preview as a visible and normal step rather than a small table icon.
+
+The Preview screen should allow users to return to the settings page without losing their selected options. This supports user control and freedom because users can inspect the file, go back, change settings, or cancel before final submission.
+
+\subsection{Printer Selection Screen}
+A key addition in the redesign is printer selection before final printing. The Printer Selection screen shows available printers, locations, status, and estimated waiting time. For example, a student could compare a nearby busy printer with a farther printer that has no queue.
+
+This screen directly addresses the problem that students cannot see printer availability before going to a physical device. By making printer status visible in the interface, the system helps users make better decisions and reduces unnecessary waiting. Status should be communicated through both text and color so that users do not need to rely on color alone.
+
+\subsection{Confirmation and Activity Screen}
+Before submission, the Confirmation screen summarizes the selected document, print settings, selected printer, estimated wait time, and total cost. This final checkpoint helps prevent mistakes before the print job is sent. It also gives users confidence that the system understood their choices.
+
+After submission, the Activity screen should show whether the job is queued, printing, completed, or canceled. This supports visibility of system status after the user has submitted the job. The student should not have to guess whether the job was successfully sent.
+
+\section{Heuristic Evaluation}
+I evaluated the redesign using Nielsen's usability heuristics and design principles discussed in class. The evaluation is qualitative and based on comparing the original MyPrintCenter page with the redesigned Figma prototype.
+
+\begin{table*}[t]
+\caption{Summary of heuristic evaluation findings.}
+\label{tab:heuristic}
+\begin{tabular}{p{0.22\linewidth}p{0.35\linewidth}p{0.35\linewidth}}
+\toprule
+\textbf{Heuristic / Principle} & \textbf{Issue in Original Interface} & \textbf{Redesign Response} \\
+\midrule
+Visibility of system status & Printer availability and waiting time are not shown before printing. Cost is visible but not emphasized. & Add printer status, estimated wait time, and a stronger cost summary before submission. \\
+User control and freedom & Users can preview, but the action is visually small and easy to miss. Changing choices before printing is not strongly supported by the layout. & Make Preview more visible and allow users to return to settings or cancel before final submission. \\
+Error prevention & Users may print the wrong file, choose wrong settings, or go to an unavailable printer. & Add document preview, clear settings summary, cost summary, printer availability, and confirmation step. \\
+Recognition rather than recall & Users must scan a dense page and remember which document/settings are active. & Keep selected file, settings, printer, and cost visible throughout the workflow. \\
+Aesthetic and minimalist design & Many table columns and controls compete for attention. & Use grouping, spacing, hierarchy, and a two-column layout to reduce clutter. \\
+Fitts' Law & Important actions are not large or prominent enough. & Enlarge and reposition the Print button near the cost/settings summary. \\
+Hick's Law & Many settings appear together without a clear decision structure. & Group settings logically and present common choices first. \\
+Gestalt principles & Related items are not always visually grouped strongly. & Use proximity, alignment, similarity, and hierarchy to group documents, settings, and actions. \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Visibility of System Status}
+The original interface shows some status information, such as submitted date and cost, but it does not show the availability or waiting time of printers. The redesign improves this by adding printer status and estimated queue time before printing. This helps students understand the real-world state of the printing system before they commit to a location.
+
+The redesign also makes cost more visible. Instead of appearing only as a table column, cost is treated as a summary item that users can review before printing. This is important because students need feedback about how their settings affect their print quota.
+
+\subsection{User Control and Freedom}
+The redesign supports user control by allowing students to preview documents, return to settings, change options, choose a different printer, or cancel before submission. The confirmation step gives students a final chance to review their choices. This is important because printing errors can have real consequences, such as wasted paper or reduced quota.
+
+\subsection{Error Prevention}
+The redesign prevents errors in three ways. First, the document card and Preview screen help users avoid printing the wrong file. Second, the settings and cost summaries help users catch incorrect copies, page range, sides, or color choices. Third, printer status prevents users from selecting a printer that is offline, unavailable, or too busy.
+
+\subsection{Recognition Rather Than Recall}
+The redesigned workflow keeps important information visible. Users do not need to remember which file they selected or what settings they changed because the selected file, settings, printer, wait time, and cost are summarized in the interface. This reduces cognitive load for students who may use the service only occasionally.
+
+\subsection{Aesthetic and Minimalist Design}
+The original page contains many table columns, icons, and controls with similar visual weight. The redesign uses more spacing, clearer grouping, and stronger visual hierarchy. This makes the interface feel less crowded while preserving the necessary printing functions.
+
+\section{Discussion}
+The redesign also reflects several broader HCI principles discussed in class. Fitts' Law influenced the size and placement of the Print button. Because Print is the final and most important action, it should be easy to locate and click. Hick's Law influenced how settings are grouped: the interface still provides options, but it reduces perceived complexity by organizing them into meaningful sections. Gestalt principles influenced the visual layout: related document information is grouped together, settings are aligned in a panel, and the most important information is emphasized through size, contrast, and placement.
+
+The most important design decision is adding printer selection before printing. This feature changes MyPrintCenter from a mostly document-management interface into a more complete printing workflow. It connects the digital task of submitting a file with the physical campus task of finding an available printer. This is especially useful for students under time pressure.
+
+However, this project is still a prototype and the evaluation is heuristic rather than empirical. The redesign appears to address major usability problems, but it should be tested with real users to determine whether it actually improves task completion time, error rate, and user satisfaction.
+
+\section{Future Work}
+Future work should include a usability study with Stony Brook students. Participants could complete tasks on both the original interface and the redesigned prototype, such as uploading a PDF, previewing the file, changing print settings, checking cost, selecting a printer, and submitting a job. Useful measures would include task completion time, number of errors, number of hesitations, number of backtracks, and subjective satisfaction ratings.
+
+Future work should also evaluate accessibility. The interface should support keyboard navigation, screen readers, sufficient color contrast, and non-color-only printer status indicators. A mobile version should also be considered because students may manage print jobs from a phone while walking around campus.
+
+Finally, future versions could include notifications. For example, the system could notify users when a job is ready, when a selected printer becomes unavailable, or when the estimated wait time changes. These features would further improve visibility of system status.
+
+\section{Conclusion}
+This project redesigned the Stony Brook MyPrintCenter interface to better support students who need to print quickly and accurately. The original interface provides core printing functions, but its weak visual hierarchy, low action emphasis, and lack of printer-selection information can make the workflow inefficient and error-prone. The redesigned prototype introduces clearer document cards, a two-column layout, more visible print settings, a prominent Print button, printer availability and wait-time information, and a final confirmation step.
+
+The heuristic evaluation suggests that the redesign improves visibility of system status, user control and freedom, error prevention, recognition rather than recall, and aesthetic organization. The redesign also applies Fitts' Law, Hick's Law, and Gestalt principles in practical ways. Overall, the proposed interface aims to make campus printing clearer, faster, and less stressful for students.
+
+\end{document}
